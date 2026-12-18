@@ -2,6 +2,15 @@
 
 Toutes les modifications notables du starter seront documentées ici.
 
+## [2.2.0] - 2026-12-18
+
+### Ajouté
+- **Sécurité CSP** : Directive `media-src` (`'self' blob: data: res.cloudinary.com + origine Strapi`) — requise pour lire les vidéos/audios Strapi ou Cloudinary (ex. block `VideoBlock` de la block-library v2.2.0). Sans elle, `default-src 'self'` bloquait tout média distant.
+
+### Modifié
+- `middleware.ts` : `buildCsp()` ajoute `media-src`
+- `middleware.test.ts` : test de la directive `media-src`
+
 ## [2.1.0] - 2026-02-10
 
 ### Ajouté
