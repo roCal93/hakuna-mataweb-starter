@@ -145,4 +145,15 @@ describe('Content-Security-Policy header', () => {
       "'unsafe-eval'"
     )
   })
+
+  it('allows video/audio from Strapi and Cloudinary via media-src', () => {
+    process.env.NEXT_PUBLIC_STRAPI_URL = 'https://cms.example.com'
+    const res = middleware(req('https://example.com/fr/about'))
+    const csp = res.headers.get('content-security-policy') ?? ''
+    const mediaSrc = csp.match(/media-src([^;]*);/)?.[1] ?? ''
+
+    expect(mediaSrc).toContain("'self'")
+    expect(mediaSrc).toContain('https://res.cloudinary.com')
+    expect(mediaSrc).toContain('https://cms.example.com')
+  })
 })

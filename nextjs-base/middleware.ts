@@ -58,6 +58,7 @@ function buildCsp(nonce: string): string {
   const directives = [
     "default-src 'self';",
     `img-src 'self' data: https://res.cloudinary.com ${normalizedStrapiOrigin};`,
+    `media-src 'self' blob: data: https://res.cloudinary.com ${normalizedStrapiOrigin};`,
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isProd ? '' : " 'unsafe-eval'"};`,
     "style-src 'self' 'unsafe-inline';",
     "style-src-attr 'unsafe-inline';",
