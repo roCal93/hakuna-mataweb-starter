@@ -77,6 +77,8 @@ npx create-hakuna-app@latest mon-nouveau-projet
 
 Suivez les instructions interactives pour configurer automatiquement le frontend (Next.js) et le backend (Strapi).
 
+L'installation de `nextjs-base` configure le hook Git `pre-commit` pour exécuter `lint-staged`. Si Git est initialisé après l'installation, relancez `pnpm run prepare` dans `nextjs-base` pour activer le hook.
+
 ### 2. (Optionnel) Initialisez git et connectez à GitHub
 
 ```bash
